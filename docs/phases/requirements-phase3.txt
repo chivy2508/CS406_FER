@@ -1,0 +1,5 @@
+# Install matched torch and torchvision from the appropriate PyTorch wheel index.
+# On Windows CPU (Phase 2 already has torch):
+# python -m pip install torchvision --index-url https://download.pytorch.org/whl/cpu
+# Keep Phase 2 image-processing dependencies; do not force a CUDA build here.
+-r requirements-phase2.txt

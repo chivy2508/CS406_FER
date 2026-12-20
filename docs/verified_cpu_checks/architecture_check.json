@@ -1,0 +1,344 @@
+{
+  "torch": "2.7.1+cpu",
+  "torchvision": "0.22.1+cpu",
+  "python": "3.12.16",
+  "device": "cpu",
+  "seed": 42,
+  "input_size": 224,
+  "stage2_3_backward_size": 64,
+  "note": "Synthetic tensor smoke test, randomized weights; no FER training or accuracy measurement.",
+  "models": [
+    {
+      "model_id": "M01",
+      "backbone": "efficientnet_b2",
+      "cbam": false,
+      "weights_source": "random_initialization",
+      "feature_shape": [
+        2,
+        1408,
+        7,
+        7
+      ],
+      "logits_shape": [
+        2,
+        7
+      ],
+      "parameters": {
+        "total": 8428297,
+        "trainable": 727303,
+        "backbone": 7700994,
+        "classifier": 727303,
+        "cbam": 0
+      },
+      "stages": {
+        "1": {
+          "trainable": 727303,
+          "backward_checked": true,
+          "frozen_backbone_unchanged": true
+        },
+        "2": {
+          "trainable": 7010433,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 0.0001,
+            "classifier": 0.0005
+          }
+        },
+        "3": {
+          "trainable": 8428297,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 5e-05,
+            "classifier": 0.0002
+          }
+        }
+      },
+      "backbone_initial_sha256": "0126bfc675af999c0234a6b4de5ca6dfb397f895a77f0b2e9735ad2dd431a1ec",
+      "classifier_initial_sha256": "88f73ff3b0e39fb2cd0725dca20244a5303ab5efc963d7a43e7c9d8ff8448102",
+      "status": "PASS"
+    },
+    {
+      "model_id": "M02",
+      "backbone": "efficientnet_b2",
+      "cbam": true,
+      "weights_source": "random_initialization",
+      "feature_shape": [
+        2,
+        1408,
+        7,
+        7
+      ],
+      "logits_shape": [
+        2,
+        7
+      ],
+      "parameters": {
+        "total": 8676203,
+        "trainable": 975209,
+        "backbone": 7700994,
+        "classifier": 727303,
+        "cbam": 247906
+      },
+      "stages": {
+        "1": {
+          "trainable": 975209,
+          "backward_checked": true,
+          "frozen_backbone_unchanged": true
+        },
+        "2": {
+          "trainable": 7258339,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 0.0001,
+            "classifier": 0.0005,
+            "cbam": 0.0005
+          }
+        },
+        "3": {
+          "trainable": 8676203,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 5e-05,
+            "classifier": 0.0002,
+            "cbam": 0.0002
+          }
+        }
+      },
+      "backbone_initial_sha256": "0126bfc675af999c0234a6b4de5ca6dfb397f895a77f0b2e9735ad2dd431a1ec",
+      "classifier_initial_sha256": "88f73ff3b0e39fb2cd0725dca20244a5303ab5efc963d7a43e7c9d8ff8448102",
+      "status": "PASS"
+    },
+    {
+      "model_id": "M03",
+      "backbone": "convnext_tiny",
+      "cbam": false,
+      "weights_source": "random_initialization",
+      "feature_shape": [
+        2,
+        768,
+        7,
+        7
+      ],
+      "logits_shape": [
+        2,
+        7
+      ],
+      "parameters": {
+        "total": 28018535,
+        "trainable": 199943,
+        "backbone": 27818592,
+        "classifier": 199943,
+        "cbam": 0
+      },
+      "stages": {
+        "1": {
+          "trainable": 199943,
+          "backward_checked": true,
+          "frozen_backbone_unchanged": true
+        },
+        "2": {
+          "trainable": 26783495,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 1e-05,
+            "classifier": 5e-05
+          }
+        },
+        "3": {
+          "trainable": 28018535,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 5e-06,
+            "classifier": 2e-05
+          }
+        }
+      },
+      "backbone_initial_sha256": "f9cf808384777b244827fa54d376a59490acf253f229a1aede4c4eaad6fe2010",
+      "classifier_initial_sha256": "cf8393cc416b9ccab603854b71e1fe58d9aaeea3d10492aecbd6c7079fc60a83",
+      "status": "PASS"
+    },
+    {
+      "model_id": "M04",
+      "backbone": "convnext_tiny",
+      "cbam": true,
+      "weights_source": "random_initialization",
+      "feature_shape": [
+        2,
+        768,
+        7,
+        7
+      ],
+      "logits_shape": [
+        2,
+        7
+      ],
+      "parameters": {
+        "total": 28092361,
+        "trainable": 273769,
+        "backbone": 27818592,
+        "classifier": 199943,
+        "cbam": 73826
+      },
+      "stages": {
+        "1": {
+          "trainable": 273769,
+          "backward_checked": true,
+          "frozen_backbone_unchanged": true
+        },
+        "2": {
+          "trainable": 26857321,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 1e-05,
+            "classifier": 5e-05,
+            "cbam": 5e-05
+          }
+        },
+        "3": {
+          "trainable": 28092361,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 5e-06,
+            "classifier": 2e-05,
+            "cbam": 2e-05
+          }
+        }
+      },
+      "backbone_initial_sha256": "f9cf808384777b244827fa54d376a59490acf253f229a1aede4c4eaad6fe2010",
+      "classifier_initial_sha256": "cf8393cc416b9ccab603854b71e1fe58d9aaeea3d10492aecbd6c7079fc60a83",
+      "status": "PASS"
+    },
+    {
+      "model_id": "M05",
+      "backbone": "convnext_small",
+      "cbam": false,
+      "weights_source": "random_initialization",
+      "feature_shape": [
+        2,
+        768,
+        7,
+        7
+      ],
+      "logits_shape": [
+        2,
+        7
+      ],
+      "parameters": {
+        "total": 49653095,
+        "trainable": 199943,
+        "backbone": 49453152,
+        "classifier": 199943,
+        "cbam": 0
+      },
+      "stages": {
+        "1": {
+          "trainable": 199943,
+          "backward_checked": true,
+          "frozen_backbone_unchanged": true
+        },
+        "2": {
+          "trainable": 48418055,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 1e-05,
+            "classifier": 5e-05
+          }
+        },
+        "3": {
+          "trainable": 49653095,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 5e-06,
+            "classifier": 2e-05
+          }
+        }
+      },
+      "backbone_initial_sha256": "d40654c70ca619716b0917f7432f74dc2ba04877d453ea84c7bd4b356fe86d7c",
+      "classifier_initial_sha256": "cf8393cc416b9ccab603854b71e1fe58d9aaeea3d10492aecbd6c7079fc60a83",
+      "status": "PASS"
+    },
+    {
+      "model_id": "M06",
+      "backbone": "convnext_small",
+      "cbam": true,
+      "weights_source": "random_initialization",
+      "feature_shape": [
+        2,
+        768,
+        7,
+        7
+      ],
+      "logits_shape": [
+        2,
+        7
+      ],
+      "parameters": {
+        "total": 49726921,
+        "trainable": 273769,
+        "backbone": 49453152,
+        "classifier": 199943,
+        "cbam": 73826
+      },
+      "stages": {
+        "1": {
+          "trainable": 273769,
+          "backward_checked": true,
+          "frozen_backbone_unchanged": true
+        },
+        "2": {
+          "trainable": 48491881,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 1e-05,
+            "classifier": 5e-05,
+            "cbam": 5e-05
+          }
+        },
+        "3": {
+          "trainable": 49726921,
+          "backward_checked": true,
+          "lr_groups": {
+            "backbone": 5e-06,
+            "classifier": 2e-05,
+            "cbam": 2e-05
+          }
+        }
+      },
+      "backbone_initial_sha256": "d40654c70ca619716b0917f7432f74dc2ba04877d453ea84c7bd4b356fe86d7c",
+      "classifier_initial_sha256": "cf8393cc416b9ccab603854b71e1fe58d9aaeea3d10492aecbd6c7079fc60a83",
+      "status": "PASS"
+    }
+  ],
+  "pairs": [
+    {
+      "backbone": "efficientnet_b2",
+      "baseline": "M01",
+      "attention": "M02",
+      "baseline_params": 8428297,
+      "cbam_params": 8676203,
+      "additional_params": 247906,
+      "overhead_percent": 2.9413533955910665,
+      "paired_initialization_verified": true
+    },
+    {
+      "backbone": "convnext_tiny",
+      "baseline": "M03",
+      "attention": "M04",
+      "baseline_params": 28018535,
+      "cbam_params": 28092361,
+      "additional_params": 73826,
+      "overhead_percent": 0.26348986483411785,
+      "paired_initialization_verified": true
+    },
+    {
+      "backbone": "convnext_small",
+      "baseline": "M05",
+      "attention": "M06",
+      "baseline_params": 49653095,
+      "cbam_params": 49726921,
+      "additional_params": 73826,
+      "overhead_percent": 0.14868358155720202,
+      "paired_initialization_verified": true
+    }
+  ]
+}

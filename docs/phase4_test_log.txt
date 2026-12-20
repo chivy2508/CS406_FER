@@ -1,0 +1,42 @@
+SYNTHETIC/MOCK TEST OUTPUT ONLY — NOT RAF-DB RESULTS
+test_accumulation_weighted_by_sample (test_phase4.TrainingTests.test_accumulation_weighted_by_sample) ... ok
+test_focal_gamma_zero (test_phase4.TrainingTests.test_focal_gamma_zero) ... ok
+test_global_best_not_overwritten (test_phase4.TrainingTests.test_global_best_not_overwritten) ... Stage 1 | trainable=225 | max_epochs=1
+epoch 1 | loss=1.5484 | val_acc=0.8000 | val_macro_f1=0.8000 | best=0.8000
+Stage 2 | trainable=825 | max_epochs=1
+epoch 2 | loss=1.5385 | val_acc=0.5000 | val_macro_f1=0.5000 | best=0.8000
+Stage 3 | trainable=1,065 | max_epochs=1
+epoch 3 | loss=1.5324 | val_acc=0.4000 | val_macro_f1=0.4000 | best=0.8000
+COMPLETE | best val Macro F1=0.8000 | /tmp/tmpcwsu0327/x
+ok
+test_metrics_all_classes (test_phase4.TrainingTests.test_metrics_all_classes) ... ok
+test_resume_matches_uninterrupted (test_phase4.TrainingTests.test_resume_matches_uninterrupted) ... Stage 1 | trainable=225 | max_epochs=2
+epoch 1 | loss=1.5484 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+epoch 2 | loss=1.5331 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+Stage 2 | trainable=825 | max_epochs=2
+epoch 3 | loss=1.5389 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+epoch 4 | loss=1.5273 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+Stage 3 | trainable=1,065 | max_epochs=2
+epoch 5 | loss=1.5330 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+epoch 6 | loss=1.5117 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+COMPLETE | best val Macro F1=0.0357 | /tmp/tmppiogdlqv/a
+Stage 1 | trainable=225 | max_epochs=2
+epoch 1 | loss=1.5484 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+epoch 2 | loss=1.5331 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+Stage 2 | trainable=825 | max_epochs=2
+epoch 3 | loss=1.5389 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+PAUSED after committed epoch; resume with the same arguments and --resume.
+Stage 2 | trainable=825 | max_epochs=2
+epoch 4 | loss=1.5273 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+Stage 3 | trainable=1,065 | max_epochs=2
+epoch 5 | loss=1.5330 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+epoch 6 | loss=1.5117 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+COMPLETE | best val Macro F1=0.0357 | /tmp/tmppiogdlqv/b
+ok
+test_selection_rejects_incomplete (test_phase4.TrainingTests.test_selection_rejects_incomplete) ... ok
+test_selection_requires_four_completed_runs (test_phase4.TrainingTests.test_selection_requires_four_completed_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.393s
+
+OK

@@ -1,0 +1,10 @@
+test_corrupt_image (tests.test_audit.AuditTests.test_corrupt_image) ... ok
+test_leakage (tests.test_audit.AuditTests.test_leakage) ... ok
+test_nonstandard_counts_rejected (tests.test_audit.AuditTests.test_nonstandard_counts_rejected) ... ok
+test_official_layout (tests.test_audit.AuditTests.test_official_layout) ... ok
+test_reproducibility_and_mappings (tests.test_audit.AuditTests.test_reproducibility_and_mappings) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.126s
+
+OK

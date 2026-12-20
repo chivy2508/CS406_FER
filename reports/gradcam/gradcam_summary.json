@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "case_pairs": 83,
+  "cam_count": 166,
+  "unique_image_paths": 81,
+  "plan_sha256": "b1b55ff82d944982d0db2bf50f14ba53de0a43ee14d4488f5692507961fd2ff1",
+  "reference_sha256": "2002f4ab95f341397006b8fe3abccbb50b57424897dedd7fd2ee2a5d6d1ff9df",
+  "manifest_sha256": "28ada4a39a48006a365d77c9731d19af0dc7b2ef8e6c7768ac9c14145fad7379",
+  "experiment_fingerprint": "3c4a9482223ddeab9ec8f2b7f96be4bba18c7d9c83b9a4393dc6347d84f11d55",
+  "selection_sha256": "24f45a8f694c1d3cac7679ac987b66ed8388154573b977280d7d81bfcfd1015d",
+  "checkpoint_sha256": {
+    "M01": "eaab914156e030ef327a1a5b46dc64123651fed938f40f239d4853a0625c9742",
+    "M02": "f8c1d5962e3734510fa8419dce38300c15da4c229c79836c21b77908ff01cc2c",
+    "M03": "415dba36087b47d1ee64552207e9f8f59c9aba081b4476d1b85198b9715a1c6a",
+    "M04": "7b0c2937fcf9b809eee38619dac0698ff39b87ab9915fb3f98d40fc114567118",
+    "M05": "6921057e5a8f68eefb6c8c69f6b5c67f1ba7217e3ae7108c5b1e1483d29854ee",
+    "M06": "3cd79b9649895d653106cf074be2545437d45f29c274a2c0a53021c0fe09c1bf"
+  },
+  "pipeline": "P01",
+  "target": "ground_truth_logit",
+  "target_layer": "last backbone feature map before attention; identical location within each pair",
+  "selection_rule": "one per nonempty pair/class/outcome stratum; minimum seeded SHA256 rank; no confidence or CAM-based selection",
+  "feature_size": [
+    7,
+    7
+  ],
+  "normalization": "ReLU then divide by own maximum; all-zero maps preserved",
+  "replay": "single-image FP32; frozen test evaluation used batched FP32; discrepancies reported, never resample",
+  "per_model": {
+    "M01": {
+      "maps": 27,
+      "replay_mismatches": 0,
+      "zero_maps": 0
+    },
+    "M02": {
+      "maps": 27,
+      "replay_mismatches": 0,
+      "zero_maps": 0
+    },
+    "M03": {
+      "maps": 28,
+      "replay_mismatches": 0,
+      "zero_maps": 0
+    },
+    "M04": {
+      "maps": 28,
+      "replay_mismatches": 0,
+      "zero_maps": 0
+    },
+    "M05": {
+      "maps": 28,
+      "replay_mismatches": 0,
+      "zero_maps": 0
+    },
+    "M06": {
+      "maps": 28,
+      "replay_mismatches": 0,
+      "zero_maps": 0
+    }
+  },
+  "runtime": {
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "opencv": "4.14.0"
+  },
+  "note": "Post-hoc qualitative explanation, not a test for causal importance or statistical significance. No training, TTA or test-driven model selection."
+}

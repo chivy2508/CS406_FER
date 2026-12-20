@@ -1,0 +1,95 @@
+{
+  "dataset": {
+    "name": "RAF-DB",
+    "image_size": 224,
+    "validation_fraction": 0.1,
+    "split_seed": 42,
+    "expected_official_train": 12271,
+    "expected_official_test": 3068
+  },
+  "training": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "primary_checkpoint_metric": "macro_f1",
+    "primary_evaluation": "single_image_no_tta",
+    "pretrained": "ImageNet",
+    "effective_batch_size": 32,
+    "optimizer": "AdamW",
+    "max_epochs_per_stage": [
+      10,
+      20,
+      30
+    ],
+    "early_stopping_patience": 7,
+    "provisional": true,
+    "loss": "FocalLoss",
+    "focal_gamma": 1.5,
+    "label_smoothing": 0.05,
+    "sampling": "shuffle_without_replacement",
+    "mixup_alpha": 0.2,
+    "mixup_stages": [
+      2,
+      3
+    ],
+    "checkpoint_policy": "global_best_across_all_stages_by_validation_macro_f1"
+  },
+  "models": [
+    {
+      "id": "M01",
+      "backbone": "efficientnet_b2",
+      "cbam": false
+    },
+    {
+      "id": "M02",
+      "backbone": "efficientnet_b2",
+      "cbam": true
+    },
+    {
+      "id": "M03",
+      "backbone": "convnext_tiny",
+      "cbam": false
+    },
+    {
+      "id": "M04",
+      "backbone": "convnext_tiny",
+      "cbam": true
+    },
+    {
+      "id": "M05",
+      "backbone": "convnext_small",
+      "cbam": false
+    },
+    {
+      "id": "M06",
+      "backbone": "convnext_small",
+      "cbam": true
+    }
+  ],
+  "cbam": {
+    "position": "after_backbone_before_global_average_pooling",
+    "reduction": 16,
+    "spatial_kernel": 7,
+    "channel_activation": "ReLU"
+  },
+  "preprocessing": {
+    "mode": "grayscale_clahe_rgb",
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid": [
+      8,
+      8
+    ],
+    "imagenet_normalization": true
+  },
+  "label_order": [
+    "Angry",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Neutral",
+    "Sad",
+    "Surprise"
+  ]
+}

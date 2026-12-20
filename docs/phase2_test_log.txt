@@ -1,0 +1,18 @@
+test_augmentation_reproducible (test_phase2.Phase2Tests.test_augmentation_reproducible) ... ok
+test_benchmark_guard (test_phase2.Phase2Tests.test_benchmark_guard) ... ok
+test_duplicate_group_rejected (test_phase2.Phase2Tests.test_duplicate_group_rejected) ... ok
+test_file_hash_rejected (test_phase2.Phase2Tests.test_file_hash_rejected) ... ok
+test_gamma (test_phase2.Phase2Tests.test_gamma) ... ok
+test_manifest_hash_rejected (test_phase2.Phase2Tests.test_manifest_hash_rejected) ... ok
+test_pipelines_and_normalization (test_phase2.Phase2Tests.test_pipelines_and_normalization) ... ok
+test_real_output_generation_on_fixture (test_phase2.Phase2Tests.test_real_output_generation_on_fixture) ... ok
+test_torch_smoke_four_pipelines (test_phase2.Phase2Tests.test_torch_smoke_four_pipelines) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.248s
+
+OK
+P01: PASS — train (4, 3, 224, 224), val (4, 3, 224, 224)
+P02: PASS — train (4, 3, 224, 224), val (4, 3, 224, 224)
+P03: PASS — train (4, 3, 224, 224), val (4, 3, 224, 224)
+P04: PASS — train (4, 3, 224, 224), val (4, 3, 224, 224)

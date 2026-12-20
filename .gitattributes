@@ -1,0 +1,9 @@
+
+# BEGIN CS406 frozen protocol bytes
+/configs/*.json -text
+/src/*.py -text
+/models/*.py -text
+/training/*.py -text
+/tools/train_experiment.py -text
+/results/data/manifest.csv -text
+# END CS406 frozen protocol bytes

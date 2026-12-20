@@ -1,0 +1,11 @@
+test_cbam_backprop (test_phase3.Phase3Tests.test_cbam_backprop) ... ok
+test_cbam_mask_and_output (test_phase3.Phase3Tests.test_cbam_mask_and_output) ... ok
+test_config_and_baseline_identity (test_phase3.Phase3Tests.test_config_and_baseline_identity) ... ok
+test_invalid_shapes (test_phase3.Phase3Tests.test_invalid_shapes) ... ok
+test_paired_init_and_rng_isolation (test_phase3.Phase3Tests.test_paired_init_and_rng_isolation) ... ok
+test_parameter_counts (test_phase3.Phase3Tests.test_parameter_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.165s
+
+OK

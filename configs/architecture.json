@@ -1,0 +1,40 @@
+{
+  "num_classes": 7,
+  "label_order": ["Angry", "Disgust", "Fear", "Happy", "Neutral", "Sad", "Surprise"],
+  "models": {
+    "M01": {"backbone": "efficientnet_b2", "cbam": false},
+    "M02": {"backbone": "efficientnet_b2", "cbam": true},
+    "M03": {"backbone": "convnext_tiny", "cbam": false},
+    "M04": {"backbone": "convnext_tiny", "cbam": true},
+    "M05": {"backbone": "convnext_small", "cbam": false},
+    "M06": {"backbone": "convnext_small", "cbam": true}
+  },
+  "backbones": {
+    "efficientnet_b2": {
+      "channels": 1408,
+      "feature_modules": 9,
+      "stage2_unfreeze_last": 3,
+      "head": {"hidden": 512, "norm": "batch", "activation": "silu", "dropout": 0.4},
+      "weights": "IMAGENET1K_V1",
+      "learning_rates": {"1": {"head": 0.001}, "2": {"backbone": 0.0001, "head": 0.0005}, "3": {"backbone": 0.00005, "head": 0.0002}}
+    },
+    "convnext_tiny": {
+      "channels": 768,
+      "feature_modules": 8,
+      "stage2_unfreeze_last": 4,
+      "head": {"hidden": 256, "norm": "layer", "activation": "gelu", "dropout": 0.3},
+      "weights": "IMAGENET1K_V1",
+      "learning_rates": {"1": {"head": 0.001}, "2": {"backbone": 0.00001, "head": 0.00005}, "3": {"backbone": 0.000005, "head": 0.00002}}
+    },
+    "convnext_small": {
+      "channels": 768,
+      "feature_modules": 8,
+      "stage2_unfreeze_last": 4,
+      "head": {"hidden": 256, "norm": "layer", "activation": "gelu", "dropout": 0.3},
+      "weights": "IMAGENET1K_V1",
+      "learning_rates": {"1": {"head": 0.001}, "2": {"backbone": 0.00001, "head": 0.00005}, "3": {"backbone": 0.000005, "head": 0.00002}}
+    }
+  },
+  "cbam": {"reduction": 16, "spatial_kernel": 7, "activation": "relu", "position": "after_backbone_before_gap"},
+  "provisional_learning_rates": true
+}

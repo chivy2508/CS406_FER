@@ -1,0 +1,4 @@
+5 unit tests PASS: metadata rejection, seven-class metrics (including absent classes), reference and lock, ZIP member validation, synthetic report generation.
+All six actual metadata summaries/history: PASS, common protocol and paired initialization. Metric reconstruction from actual validation confusion matrices matches sklearn and recorded Macro F1 within 1e-12.
+Python/notebook syntax PASS.
+No actual test inference performed: no PyTorch/CUDA, RAF-DB, or full M03–M06 checkpoint bytes in current development environment.

@@ -1,0 +1,4 @@
+backbone,baseline,attention,baseline_params,cbam_params,additional_params,overhead_percent,paired_initialization_verified
+efficientnet_b2,M01,M02,8428297,8676203,247906,2.9413533955910665,True
+convnext_tiny,M03,M04,28018535,28092361,73826,0.26348986483411785,True
+convnext_small,M05,M06,49653095,49726921,73826,0.14868358155720202,True

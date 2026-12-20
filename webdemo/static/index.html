@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FER Lab | CS406.R11</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="/" aria-label="FER Lab trang chủ"><span class="brand-symbol">F</span><span>FER Lab<span class="brand-sub">CS406.R11 · UIT</span></span></a>
+    <nav><a href="#workspace">Phân tích</a><a href="#benchmarks">Thực nghiệm</a><a href="/api/docs" target="_blank" rel="noopener">API</a></nav>
+    <div id="system-status" class="status"><span class="status-dot"></span> Đang xác minh</div>
+  </div>
+</header>
+<main>
+  <section class="intro" id="workspace">
+    <div><p class="eyebrow">FACIAL EXPRESSION RECOGNITION</p><h1>Phân loại biểu cảm khuôn mặt</h1><p>Đối chiếu sáu mô hình trên RAF-DB và trực quan hóa vùng đóng góp bằng Grad-CAM.</p></div>
+    <div class="intro-info"><span>Pipeline <strong id="pipeline">P01 · RGB</strong></span><span>Input <strong>224 × 224</strong></span><span>Thiết bị <strong id="device">—</strong></span></div>
+  </section>
+  <div class="workspace">
+    <aside class="panel controls">
+      <h2>Ảnh đầu vào</h2>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả ảnh">
+        <img id="preview" hidden alt="Ảnh đầu vào">
+        <div id="drop-placeholder"><span class="upload-mark" aria-hidden="true">↑</span><strong>Thả ảnh tại đây</strong><span>hoặc chọn ảnh từ máy</span><small>JPG, PNG, WebP · tối đa 8 MiB</small></div>
+      </div>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <div class="image-actions"><button type="button" class="secondary" id="choose-file">Chọn ảnh</button><button type="button" class="secondary" id="camera-open">Webcam</button></div>
+      <div id="camera-box" class="camera" hidden><video id="video" autoplay playsinline muted></video><div class="image-actions"><button class="secondary" id="camera-capture">Chụp ảnh</button><button class="secondary" id="camera-close">Đóng</button></div></div>
+      <div class="file-row"><p id="file-name" class="small muted" aria-live="polite">Chưa chọn ảnh</p><button type="button" id="remove-image" class="text-button" disabled>Xóa ảnh</button></div>
+      <label for="crop-mode">Xử lý khuôn mặt</label>
+      <select id="crop-mode"><option value="auto">Tự phát hiện và cắt khuôn mặt</option><option value="aligned">Ảnh mặt đã cắt / RAF-DB</option></select>
+      <p class="help">Ảnh RAF-DB đã căn chỉnh: chọn chế độ ảnh mặt đã cắt.</p>
+      <div class="divider"></div><h2>Cấu hình suy luận</h2>
+      <label for="mode">Chế độ</label>
+      <select id="mode"><option value="single">Một mô hình</option><option value="pair">So sánh Baseline / CBAM</option><option value="all">So sánh cả 6 mô hình</option></select>
+      <label for="model" id="model-label">Mô hình</label>
+      <select id="model"><option value="M06">M06 · ConvNeXt-Small + CBAM</option></select>
+      <label class="check"><input id="gradcam" type="checkbox" checked><span>Hiển thị Grad-CAM</span></label>
+      <label for="target">Lớp đích Grad-CAM</label>
+      <select id="target"><option value="-1">Tự động · dự đoán của model đầu</option><option value="0">Angry</option><option value="1">Disgust</option><option value="2">Fear</option><option value="3">Happy</option><option value="4">Neutral</option><option value="5">Sad</option><option value="6">Surprise</option></select>
+      <p class="help">Khi so sánh, tất cả heatmap dùng cùng lớp đích.</p>
+      <button class="primary" id="analyze" disabled>Phân tích ảnh</button>
+      <p class="privacy">Ảnh xử lý local; không lưu trong project hoặc gửi sang dịch vụ bên ngoài.</p>
+    </aside>
+    <section class="panel output">
+      <div class="panel-heading"><div><h2>Kết quả phân tích</h2><p id="output-subtitle">Dự đoán phân lớp biểu cảm, không xác định cảm xúc nội tâm.</p></div><button id="clear" class="text-button" disabled>Xóa kết quả</button></div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="empty-state" class="empty-state"><div class="empty-visual"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Chưa có kết quả</h3><p>Chọn ảnh và mô hình ở bên trái để xem phân bố xác suất và bản đồ Grad-CAM.</p></div>
+      <div id="loading" class="loading" hidden><div class="spinner"></div><h3>Đang suy luận</h3><p>Lần đầu sẽ kiểm tra checkpoint và nạp trọng số. CPU có thể cần lâu hơn GPU.</p></div>
+      <div id="results" hidden>
+        <div class="input-summary"><img id="processed-image" alt="Ảnh 224x224 thực tế đưa vào mô hình"><div><h3>Đầu vào của mô hình</h3><p id="crop-note"></p><div id="result-meta" class="meta-row"></div></div></div>
+        <div id="cam-note" class="cam-note"></div>
+        <div id="result-cards" class="result-grid"></div>
+        <p class="footnote">Heatmap biểu diễn đóng góp dương đối với logit lớp đích, chuẩn hóa riêng từng ảnh. Không dùng màu sắc để so độ lớn tuyệt đối hoặc kết luận quan hệ nhân quả. Xác suất softmax chưa được hiệu chuẩn.</p>
+      </div>
+    </section>
+  </div>
+  <section class="panel benchmark" id="benchmarks">
+    <div class="panel-heading"><div><h2>Kết quả thực nghiệm trên RAF-DB</h2><p>3.068 ảnh test · seed 42 · độ trễ forward FP32 trên Tesla T4 (khác độ trễ local).</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Model</th><th>Kiến trúc</th><th>Accuracy</th><th>Macro F1</th><th>Parameters</th><th>T4 Median</th><th>Checkpoint</th></tr></thead><tbody id="benchmark-body"><tr><td colspan="7">Đang đọc số liệu đã khóa…</td></tr></tbody></table></div>
+  </section>
+  <footer>Đồ án Xử lý ảnh và ứng dụng · Chỉ sử dụng cho nghiên cứu và học tập. Không sử dụng để đánh giá con người hoặc đưa ra quyết định về cá nhân.</footer>
+</main>
+</body></html>

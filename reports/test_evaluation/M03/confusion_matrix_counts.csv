@@ -1,0 +1,8 @@
+true_class,Angry,Disgust,Fear,Happy,Neutral,Sad,Surprise
+Angry,116,7,9,10,7,8,5
+Disgust,12,66,0,16,39,21,6
+Fear,4,2,39,8,4,6,11
+Happy,10,16,1,1080,51,12,15
+Neutral,7,17,1,27,533,60,35
+Sad,5,17,0,24,43,383,6
+Surprise,9,3,10,8,23,7,269

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "source": "submitted Phase 5 official test FP32",
+  "test_zip_sha256": "1b4bf0662ebe31618e572f5ca771a3d17cc1ee2ba77b0ffbba54478ce2aa0152",
+  "reference_sha256": "2002f4ab95f341397006b8fe3abccbb50b57424897dedd7fd2ee2a5d6d1ff9df",
+  "manifest_sha256": "28ada4a39a48006a365d77c9731d19af0dc7b2ef8e6c7768ac9c14145fad7379",
+  "experiment_fingerprint": "3c4a9482223ddeab9ec8f2b7f96be4bba18c7d9c83b9a4393dc6347d84f11d55",
+  "selection_sha256": "24f45a8f694c1d3cac7679ac987b66ed8388154573b977280d7d81bfcfd1015d",
+  "test_n": 3068,
+  "models": {
+    "M01": {
+      "architecture": "efficientnet_b2",
+      "cbam": false,
+      "parameters": 8428297,
+      "checkpoint_sha256": "eaab914156e030ef327a1a5b46dc64123651fed938f40f239d4853a0625c9742",
+      "test_accuracy": 0.8089960886571056,
+      "test_macro_f1": 0.7146336033158018
+    },
+    "M02": {
+      "architecture": "efficientnet_b2",
+      "cbam": true,
+      "parameters": 8676203,
+      "checkpoint_sha256": "f8c1d5962e3734510fa8419dce38300c15da4c229c79836c21b77908ff01cc2c",
+      "test_accuracy": 0.779335071707953,
+      "test_macro_f1": 0.6896216824419092
+    },
+    "M03": {
+      "architecture": "convnext_tiny",
+      "cbam": false,
+      "parameters": 28018535,
+      "checkpoint_sha256": "415dba36087b47d1ee64552207e9f8f59c9aba081b4476d1b85198b9715a1c6a",
+      "test_accuracy": 0.8102998696219035,
+      "test_macro_f1": 0.7177517650988695
+    },
+    "M04": {
+      "architecture": "convnext_tiny",
+      "cbam": true,
+      "parameters": 28092361,
+      "checkpoint_sha256": "7b0c2937fcf9b809eee38619dac0698ff39b87ab9915fb3f98d40fc114567118",
+      "test_accuracy": 0.8148631029986962,
+      "test_macro_f1": 0.7278018320493783
+    },
+    "M05": {
+      "architecture": "convnext_small",
+      "cbam": false,
+      "parameters": 49653095,
+      "checkpoint_sha256": "6921057e5a8f68eefb6c8c69f6b5c67f1ba7217e3ae7108c5b1e1483d29854ee",
+      "test_accuracy": 0.8350717079530638,
+      "test_macro_f1": 0.747907701086672
+    },
+    "M06": {
+      "architecture": "convnext_small",
+      "cbam": true,
+      "parameters": 49726921,
+      "checkpoint_sha256": "3cd79b9649895d653106cf074be2545437d45f29c274a2c0a53021c0fe09c1bf",
+      "test_accuracy": 0.8458279009126467,
+      "test_macro_f1": 0.7599276662698827
+    }
+  },
+  "benchmark_reference_sha256": "528708bc6de4bbb435c8f2cc72b8ee58278f5ccdf0bf000b236229dfee6d3240"
+}

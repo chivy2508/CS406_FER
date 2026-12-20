@@ -1,0 +1,10 @@
+M01: PASS | feature=[2, 1408, 7, 7] | logits=[2, 7] | params=8,428,297
+M02: PASS | feature=[2, 1408, 7, 7] | logits=[2, 7] | params=8,676,203
+M03: PASS | feature=[2, 768, 7, 7] | logits=[2, 7] | params=28,018,535
+M04: PASS | feature=[2, 768, 7, 7] | logits=[2, 7] | params=28,092,361
+M05: PASS | feature=[2, 768, 7, 7] | logits=[2, 7] | params=49,653,095
+M06: PASS | feature=[2, 768, 7, 7] | logits=[2, 7] | params=49,726,921
+M01/M02: identical shared initialization; +247,906 parameters (+2.94%)
+M03/M04: identical shared initialization; +73,826 parameters (+0.26%)
+M05/M06: identical shared initialization; +73,826 parameters (+0.15%)
+PASS: architecture checks; results in /tmp/fer_phase3_results

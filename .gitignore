@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.pyc
+data/*
+!data/README.md
+results/
+*.pth
+*.pt
+
+# BEGIN CS406 private local artifacts
+/.local/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+/data/*
+!/data/README.md
+/results/
+/CS406_runs/
+/CS406_test_results/
+/CS406_GradCAM_results/
+/CS406_Benchmark_results/
+/CS406_Test_Inputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pkl
+*.zip
+*.rar
+*.7z
+/explain/gradcam_plan.json
+# END CS406 private local artifacts

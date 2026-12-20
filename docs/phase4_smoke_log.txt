@@ -1,0 +1,10 @@
+SYNTHETIC/MOCK TEST OUTPUT ONLY — NOT RAF-DB RESULTS
+Stage 1 | trainable=727,303 | max_epochs=1
+epoch 1 | loss=1.5442 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+PAUSED after committed epoch; resume with the same arguments and --resume.
+Stage 2 | trainable=7,010,433 | max_epochs=1
+epoch 2 | loss=1.6425 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+Stage 3 | trainable=8,428,297 | max_epochs=1
+epoch 3 | loss=1.4999 | val_acc=0.1429 | val_macro_f1=0.0357 | best=0.0357
+COMPLETE | best val Macro F1=0.0357 | /tmp/fer_training_smoke_23sl36qc/M01_fixture
+PASS: M01 synthetic 3-stage training and resume; no real-data accuracy produced.

@@ -1,0 +1,16 @@
+{
+  "pilot": {"epochs_per_stage": [3, 5, 7], "patience": 7, "seed": 42, "model": "M01"},
+  "main": {"epochs_per_stage": [10, 20, 30], "patience": 7, "seeds": [42, 123, 2026]},
+  "batch_size": 16,
+  "accumulation_steps": 2,
+  "weight_decay": 0.0001,
+  "grad_clip_norm": 1.0,
+  "focal_gamma": 1.5,
+  "label_smoothing": 0.05,
+  "mixup_alpha": 0.2,
+  "mixup_stages": [2, 3],
+  "scheduler": "cosine_per_stage_to_10_percent_of_lr",
+  "selection_metric": "validation_macro_f1",
+  "primary_evaluation": "single_image_no_TTA",
+  "provisional": true
+}

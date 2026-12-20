@@ -1,0 +1,4 @@
+# GPU notebook: keep its compatible GPU-enabled torch + torchvision.
+# Do not install CPU-only wheels on the GPU environment.
+-r requirements-phase2.txt
+scikit-learn>=1.3
