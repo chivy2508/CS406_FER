@@ -261,6 +261,26 @@ Mở http://127.0.0.1:8000. Cần cài PyTorch/torchvision tương thích và kh
 Hướng dẫn: [Phase 8 — Web Demo](docs/phases/PHASE8_README.md). Mô hình phân lớp biểu cảm thị giác, không xác định chắc chắn cảm xúc nội tâm. Số đo Tesla T4 trong bảng thực nghiệm khác thời gian chạy demo local.
 <!-- CS406_WEBDEMO_END -->
 
+## Pretrained Model Checkpoints
+
+To reproduce the experimental results and run the Web Demo,
+download the trained checkpoints and associated metadata:
+
+[Download Model Checkpoints (Google Drive)](https://drive.google.com/file/d/1w__Em80_E403gjpib7GJxvkEAA-vCdMk/view?usp=sharing)
+
+Extract the archive into the project directory so that
+the model checkpoints are located at:
+
+```text
+results/main/
+├── M01_s42/
+├── M02_s42/
+├── M03_s42/
+├── M04_s42/
+├── M05_s42/
+└── M06_s42/
+```
+
 ## 10. Tiến độ và giới hạn
 
 - [x] Phase 1: Audit dữ liệu, manifest và phân chia
