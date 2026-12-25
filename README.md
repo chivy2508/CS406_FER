@@ -266,7 +266,7 @@ Hướng dẫn: [Phase 8 — Web Demo](docs/phases/PHASE8_README.md). Mô hình 
 To reproduce the experimental results and run the Web Demo,
 download the trained checkpoints and associated metadata:
 
-[Download Model Checkpoints (Google Drive)](https://drive.google.com/file/d/1w__Em80_E403gjpib7GJxvkEAA-vCdMk/view?usp=sharing)
+[Download Model Checkpoints (Google Drive)](https://drive.google.com/file/d/1Tp7qdbsGpPdLyHwo1BRTud3mUhgp15wA/view?usp=sharing)
 
 Extract the archive into the project directory so that
 the model checkpoints are located at:
